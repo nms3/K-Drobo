@@ -69,6 +69,20 @@ struct PanelView: View {
                     .foregroundStyle(.tertiary)
             }
             Spacer()
+            if Docs.manual != nil || Docs.aiGuide != nil {
+                Menu {
+                    if Docs.manual != nil { Button("Manual") { Docs.openManual() } }
+                    if Docs.aiGuide != nil { Button("Guide for Your AI") { Docs.revealAIGuide() } }
+                } label: {
+                    Image(systemName: "questionmark.circle")
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .frame(width: 24, height: 22)
+                .help("Help")
+            }
             FooterButton(symbol: "arrow.clockwise", help: "Reconnect") { monitor.restart() }
             FooterButton(symbol: showSettings ? "gearshape.fill" : "gearshape", help: "Settings") {
                 withAnimation(.easeOut(duration: 0.15)) { showSettings.toggle() }
@@ -423,6 +437,8 @@ private struct SettingsSection: View {
             }
             Text("K-Drobo only listens to the Drobo's status feed. It can't change anything on the Drobo.")
                 .font(.caption2).foregroundStyle(.tertiary).wraps()
+            Text("K-Drobo \(AppInfo.version) · free and open source · k-sweet.shop")
+                .font(.caption2).foregroundStyle(.tertiary)
         }
         .toggleStyle(.switch)
         .controlSize(.small)

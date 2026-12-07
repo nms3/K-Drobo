@@ -1,0 +1,13 @@
+{
+  "name": "K-Drobo",
+  "version": "1.0.0",
+  "tagline": "A status monitor for the Drobo that outlived its software.",
+  "requires": "macOS 14 or newer.",
+  "app": "dist/K-Drobo.app",
+  "volumeIcon": "Assets/AppIcon.icns",
+  "step2": "Open K-Drobo from Applications, then click its Drobo icon in the menu bar",
+  "startHere": "docs/start-here.md",
+  "manual": "docs/manual.md",
+  "aiNotes": "docs/ai-notes.md",
+  "output": "dist/K-Drobo-{version}.dmg"
+}
