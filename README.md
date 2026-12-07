@@ -21,7 +21,9 @@ or StorCentric. "Drobo" is used only to say what the app works with.
 
 ## Download
 
-A signed build is free at [k-sweet.shop](https://k-sweet.shop). Requires macOS 14 or later.
+Get the signed, notarized disk image from the [latest release](https://github.com/nms3/K-Drobo/releases/latest).
+Open it and drag K-Drobo onto Applications. Requires macOS 14 or later, Apple silicon or Intel.
+The disk includes Start Here, the full manual and a guide you can hand to an AI assistant.
 
 ## Build from source
 
