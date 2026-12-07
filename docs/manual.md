@@ -139,6 +139,19 @@ Click the gear at the bottom of the panel:
 
 The bottom of the settings shows K-Drobo's version.
 
+## Updates
+
+Once a day, K-Drobo asks GitHub, where its releases are published, whether a newer version is out.
+When there is one, a blue box near the bottom of the panel says "K-Drobo 1.1.0 is ready" (with the
+new number). Click **Get It** to open the download page, then install the new disk image the same
+way as the first one: drag K-Drobo onto Applications and choose **Replace**. Your settings stay.
+
+![An update is ready](../snapshots/panel-update.png)
+
+The check sends nothing about you or your Drobo; it only reads the public list of releases. If your
+Mac is offline, K-Drobo just tries again the next day. K-Drobo never downloads or installs anything
+by itself.
+
 ## If something is not working
 
 **"No Drobo found on the network."**
@@ -173,7 +186,7 @@ Click the bay to see it, and check the light on the Drobo itself.
 
 K-Drobo only listens. It can't change Drobo settings, update firmware, set dual-drive redundancy,
 switch on the Drobo's email alerts, shut the Drobo down, or move or recover files. It can't repair a
-Drobo either.
+Drobo either. It tells you when an update is out but doesn't install it for you.
 
 **Keep a second copy.** Drobo is out of business and its way of storing data is its own, so if the
 Drobo itself fails, few tools can read its drives. Copy anything you can't lose onto other storage

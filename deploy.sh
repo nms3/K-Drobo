@@ -12,8 +12,8 @@
 set -euo pipefail
 cd "${0:A:h}"
 
-VERSION="1.0.0"
-BUILD="2"
+VERSION="1.0.1"
+BUILD="3"
 BUNDLE_ID="com.nms3.kdrobo"
 APP="dist/K-Drobo.app"
 MODE="${1:-}"

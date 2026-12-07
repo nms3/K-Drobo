@@ -8,6 +8,7 @@ import SwiftUI
 ///   KDrobo --selftest-discover
 ///   KDrobo --selftest-shares <host>
 ///   KDrobo --selftest-render <status.xml> <out-dir>
+///   KDrobo --selftest-update <feed-url-or-json-file> <current-version>
 @MainActor
 enum SelfTest {
     static func runIfRequested() -> Bool {
@@ -21,6 +22,7 @@ enum SelfTest {
         case "--selftest-discover": discover()
         case "--selftest-shares": shares(rest.first ?? "Drobo5N2.local")
         case "--selftest-render": render(rest[0], outDir: rest[1])
+        case "--selftest-update": update(feed: rest[0], current: rest[1])
         default: print("unknown selftest \(flag)"); exit(2)
         }
         return true
@@ -147,6 +149,28 @@ enum SelfTest {
     }
 
     /// Renders the panel and menu bar icons to PNGs for visual review.
+    /// Reads an update feed (GitHub's latest-release JSON, or a file:// stand-in) as a given version would.
+    private static func update(feed: String, current: String) {
+        let url = feed.contains("://") ? URL(string: feed)! : URL(fileURLWithPath: feed)
+        let order: [(String, String, Bool)] = [("1.0.1", "1.0.0", true), ("1.1", "1.0.9", true), ("1.0.0", "1.0", false),
+                                               ("1.0.0", "1.0.0", false), ("0.9.9", "1.0.0", false), ("2.0.0", "10.0.0", false)]
+        for (a, b, expected) in order where UpdateChecker.isVersion(a, newerThan: b) != expected {
+            print("FAIL version order: \(a) newer than \(b) should be \(expected)"); exit(1)
+        }
+        let done = DispatchSemaphore(value: 0)
+        Task.detached {
+            if let release = await UpdateChecker.fetch(feed: url) {
+                let newer = UpdateChecker.isVersion(release.version, newerThan: current)
+                print("latest \(release.version) at \(release.page.absoluteString) -> \(newer ? "UPDATE OFFERED" : "up to date") for \(current)")
+            } else {
+                print("no release read (feed unreachable or not a published release) -> nothing offered")
+            }
+            done.signal()
+        }
+        done.wait()
+        exit(0)
+    }
+
     private static func render(_ path: String, outDir: String) {
         _ = NSApplication.shared
         NSApp.setActivationPolicy(.prohibited)
@@ -168,6 +192,10 @@ enum SelfTest {
             let icon = MenuBarIcon.image(status: status, report: HealthReport(status: status), live: live, alwaysColor: true)
             writeIcon(icon, to: out.appendingPathComponent("icon-\(name).png"))
         }
+        let update = UpdateChecker(available: .init(version: "1.1.0", page: UpdateChecker.releasesPage))
+        write(PanelView(monitor: DroboMonitor.preview(status: base, live: true), updates: update).background(Color(white: 0.16)),
+              to: out.appendingPathComponent("panel-update.png"))
+
         let mono = MenuBarIcon.image(status: base, report: HealthReport(status: base), live: true, alwaysColor: false)
         writeIcon(mono, to: out.appendingPathComponent("icon-mono.png"))
         print("rendered to \(out.path)")

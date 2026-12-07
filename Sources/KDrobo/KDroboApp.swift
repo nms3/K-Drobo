@@ -17,7 +17,10 @@ struct KDroboApp: App {
     init() {
         NSApplication.shared.setActivationPolicy(.accessory)
         let monitor = self.monitor
-        DispatchQueue.main.async { monitor.start() }
+        DispatchQueue.main.async {
+            monitor.start()
+            UpdateChecker.shared.start()
+        }
     }
 
     var body: some Scene {

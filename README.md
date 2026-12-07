@@ -12,6 +12,7 @@ same `nasd` status feed may work; reports are welcome.
   errors appear, or the Drobo goes unreachable for 5 minutes
 - One-click open/connect for the Drobo's SMB shares (Finder handles login and Keychain)
 - Finds the Drobo automatically via Bonjour; the address can also be set in Settings
+- Tells you when a new release is out (it reads this repo's latest release once a day)
 
 **Read-only by design.** K-Drobo only listens to the Drobo's status feed. It never
 writes to the Drobo and cannot change settings, firmware or data.
@@ -47,9 +48,17 @@ swift build
 .build/debug/KDrobo --selftest-discover
 .build/debug/KDrobo --selftest-shares Drobo5N2.local
 .build/debug/KDrobo --selftest-render Fixtures/drobo5n2-healthy.xml /tmp/kdrobo-render
+.build/debug/KDrobo --selftest-update https://api.github.com/repos/nms3/K-Drobo/releases/latest 1.0.0
 ```
 
 The fixture is a real 5N2 status frame with serial numbers replaced.
+
+## Releases
+
+`./deploy.sh --release` builds the notarized disk image with the K-Sweet disk-image kit (not part of
+this repo; a plain `./deploy.sh` needs only Swift). Installed copies find new versions through
+GitHub's latest-release API, so a release is: bump `VERSION` in `deploy.sh` and `dmg.json`, build,
+then `gh release create vX.Y.Z dist/K-Drobo-X.Y.Z.dmg`. Drafts and pre-releases are never offered.
 
 ## Protocol notes
 

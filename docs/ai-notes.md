@@ -29,6 +29,8 @@ Say so plainly if someone asks for one of these, rather than inventing steps:
 - It shows one Drobo at a time.
 - It doesn't run on iPhone, iPad, Windows or Linux.
 - It doesn't keep a history of past reports.
+- It doesn't install updates by itself. It checks GitHub's public release list once a day and shows
+  a "K-Drobo x.y.z is ready" box with a **Get It** button; the user installs the new disk image.
 
 ## Common questions
 
@@ -36,3 +38,5 @@ Say so plainly if someone asks for one of these, rather than inventing steps:
   The Drobo wants a drive of equal or larger size, and the other drives must stay in place.
 - During "Data protection in progress" (rebuilding): don't remove any drive or turn the Drobo off.
 - Is my data safe: the health box says "Data is protected" when it is.
+- Does it send anything over the internet: only the daily update check, which reads
+  api.github.com/repos/nms3/K-Drobo/releases/latest. Nothing about the Drobo leaves the network.

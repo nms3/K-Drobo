@@ -1,6 +1,6 @@
 {
   "name": "K-Drobo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tagline": "A status monitor for the Drobo that outlived its software.",
   "requires": "macOS 14 or newer.",
   "app": "dist/K-Drobo.app",

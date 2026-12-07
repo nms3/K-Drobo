@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PanelView: View {
     let monitor: DroboMonitor
+    var updates: UpdateChecker = .shared
     @State private var showSettings = false
     @State private var expandedSlot: Int?
 
@@ -27,6 +28,9 @@ struct PanelView: View {
             }
             if showSettings {
                 SettingsSection(monitor: monitor)
+            }
+            if let release = updates.available {
+                UpdateBanner(release: release)
             }
             footer
         }
@@ -456,6 +460,29 @@ private struct SettingsSection: View {
         } else {
             monitor.host = trimmed
         }
+    }
+}
+
+private struct UpdateBanner: View {
+    let release: UpdateChecker.Release
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "arrow.down.circle.fill")
+                .foregroundStyle(Color(nsColor: .kBlue))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("K-Drobo \(release.version) is ready").font(.caption.weight(.semibold))
+                if AppInfo.version != "dev" {
+                    Text("You have \(AppInfo.version).").font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            Button("Get It") { NSWorkspace.shared.open(release.page) }
+                .controlSize(.small)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 9).fill(Color(nsColor: .kBlue).opacity(0.12)))
     }
 }
 
